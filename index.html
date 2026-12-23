@@ -87,10 +87,13 @@ h2{font-size:1.6rem;margin:0 0 6px}
 
 /* dialog */
 dialog{border:1px solid var(--accent);background:var(--bg);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh;overflow:auto}
+dialog.pdf-dlg{width:min(980px,96vw);height:90vh;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.55)}
-.dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
 .dhead .kind{margin:0}
+.dactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dbody{padding:22px 24px 28px}
+.pdf-frame{flex:1;width:100%;height:100%;border:0;background:#fff}
 .dbody h2{font-size:1.7rem;margin:0 0 10px}
 .dbody h4{margin:22px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .dbody ul{margin:0;padding-left:1.15em}
@@ -192,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="status">Looking for a 14-week internship, 15 March to 18 June 2027, in software or web development, data analysis, or other IT roles. Preferred locations: Kedah, Penang and Ipoh.</p>
         <div class="links-row">
           <a class="btn" href="#projects">See my projects</a>
-          <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
+          <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
           <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
           <a class="btn ghost" data-config="email" href="#" hidden>Email me</a>
           <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
@@ -205,8 +208,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </section>
     <div class="facts reveal">
       <div><b>8</b><span>university projects</span></div>
-      <div><b>Dean's List</b><span>every semester so far</span></div>
       <div><b>3.75</b><span>degree CGPA</span></div>
+      <div><b>14 weeks</b><span>internship window</span></div>
       <div><b>Mar 2027</b><span>internship start</span></div>
     </div>
   </div>
@@ -228,7 +231,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section id="certificates" aria-labelledby="certs-h">
     <div class="wrap">
       <h2 id="certs-h">Certificates and badges</h2>
-      <p class="sub">Digital badges I have earned. Each one can be verified on Credly or Coursera.</p>
+      <p class="sub">Digital badges I have earned. Badge images load from <code>assets/badges/</code>, and the credential links open the original record.</p>
       <div class="certs" id="certGrid"></div>
       <p class="credly-link"><a id="credlyAll" href="#" hidden>See all my badges on Credly</a></p>
     </div>
@@ -254,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2 id="journey-h">Journey</h2>
       <p class="sub">Education, experience and community work.</p>
       <ol class="tl">
-        <li class="reveal"><div class="when">March 2025 – present</div><div><h3>Bachelor of Computer Science (Hons.), UiTM</h3><p>Perak Branch, Tapah Campus. Dean's List in every semester so far.</p></div></li>
+        <li class="reveal"><div class="when">March 2025 – present</div><div><h3>Bachelor of Computer Science (Hons.), UiTM</h3><p>Perak Branch, Tapah Campus. Current CGPA: 3.75.</p></div></li>
         <li class="reveal"><div class="when">December 2026</div><div><h3>SULAM project: ThinkBeforeYouTrustAI</h3><p>Activity committee member and facilitator at Yayasan Amanah An-Nur Maisarah. Guided kids through AI activities such as writing prompts, and helped run a Robo-Navigator blindfold command game.</p></div></li>
         <li class="reveal"><div class="when">December 2026</div><div><h3>MDIT Datathon 2026</h3><p>Joined a four-member team and worked on the data engineering for GRADWISE. Learned Power BI basics at the competition briefing.</p></div></li>
         <li class="reveal"><div class="when">September 2024 – February 2025</div><div><h3>IT Intern, Meru Valley Resort Berhad</h3><p>Supported staff with hardware, software and network issues, and helped maintain computer systems and records.</p></div></li>
@@ -266,13 +269,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <h2 id="contact-h">Contact</h2>
-      <p class="sub">I would like to hear about internship openings from 15 March to 18 June 2027. Email or LinkedIn both work.</p>
+      <p class="sub">Available for a 14-week internship from 15 March to 18 June 2027 (preferred locations: Kedah, Penang, and Ipoh). Email or LinkedIn both work.</p>
       <p id="emailText" hidden style="margin:0 0 16px"><b>Email:</b> <a data-config="email" href="#"></a></p>
       <div class="links-row">
         <a class="btn" data-config="email" href="#" hidden>Email me</a>
         <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
         <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
-        <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
+        <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
       </div>
     </div>
   </section>
@@ -286,6 +289,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dhead"><p class="kind" id="dKind"></p><button class="tbtn" id="dClose" type="button">Close</button></div>
   <div class="dbody" id="dBody"></div>
+</dialog>
+
+<dialog id="pdfDlg" class="pdf-dlg" aria-labelledby="pdfTitle">
+  <div class="dhead">
+    <p class="kind" id="pdfTitle">Resume (PDF)</p>
+    <div class="dactions">
+      <a class="tbtn" id="pdfDownload" href="#" download style="text-decoration:none">Download PDF</a>
+      <a class="tbtn" id="pdfTab" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open in new tab</a>
+      <button class="tbtn" id="pdfClose" type="button">Close</button>
+    </div>
+  </div>
+  <iframe class="pdf-frame" id="pdfFrame" title="Resume PDF preview"></iframe>
 </dialog>
 
 <script>
@@ -307,20 +322,19 @@ const CONFIG = {
   }
 };
 
-/* ===== part 2: certificates and badges =====
-   All badge images live under assets/badges/. */
+/* ===== part 2: certificates and badges ===== */
 const CERTS = [
-  { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "assets/badges/cisco-intro-cybersecurity.png", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url" },
-  { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/badges/ai-security-path-badge.png", url: "" },
-  { name: "Google AI Fundamental", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/google-ai-fundamental.png", url: "https://www.credly.com/badges/bfd4819f-8a54-4ac7-a2c8-2c2321585fbd/public_url" },
-  { name: "Google AI for Brainstorming and Planning", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/google-ai-brainstorming.png", url: "https://www.credly.com/badges/324d549d-9fed-4919-8f52-3aff5809d22e/public_url" },
-  { name: "Google AI for Research and Insights", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/google-ai-research.png", url: "https://www.credly.com/badges/52c545ec-0471-44a7-b818-12f7adf2dab6/public_url" },
-  { name: "Google AI for Writing and Communicating", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/google-ai-writing.png", url: "https://www.credly.com/badges/97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1/public_url" },
-  { name: "Google AI for Content Creation", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/google-ai-content.png", url: "https://www.credly.com/badges/06a84815-0d6a-4e44-871a-22e8f4a7aa09/public_url" },
-  { name: "Google AI for Data Analysis", issuer: "Coursera", date: "12/13/2026", badge: "assets/badges/google-ai-data.png", url: "https://www.credly.com/badges/9fa960f6-279b-4ea3-ac33-afe318a30a31/public_url" },
-  { name: "Google AI for App Building", issuer: "Coursera", date: "12/19/2026", badge: "assets/badges/google-ai-app-building.png", url: "https://www.credly.com/badges/ca859b6f-a3f0-4bd6-820b-3f90138a7619/public_url" },
-  { name: "Google AI for App Deployment", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/google-ai-app-deployment.png", url: "https://www.credly.com/badges/44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5/public_url" },
-  { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-professional-certificate.png", url: "" }
+  { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "assets/badges/introduction-to-cybersecurity.png", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url", linkLabel: "Credential" },
+  { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/badges/ai-security-path-badge.png", url: "", linkLabel: "Credential" },
+  { name: "Google AI Fundamental", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/ai-fundamental.png", url: "https://www.credly.com/badges/bfd4819f-8a54-4ac7-a2c8-2c2321585fbd/public_url", linkLabel: "Credential" },
+  { name: "Google AI for Brainstorming and Planning", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/brainstorm-and-planning.png", url: "https://www.credly.com/badges/324d549d-9fed-4919-8f52-3aff5809d22e/public_url", linkLabel: "Credential" },
+  { name: "Google AI for Research and Insights", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/ai-research.png", url: "https://www.credly.com/badges/52c545ec-0471-44a7-b818-12f7adf2dab6/public_url", linkLabel: "Credential" },
+  { name: "Google AI for Writing and Communicating", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/ai-writing.png", url: "https://www.credly.com/badges/97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1/public_url", linkLabel: "Credential" },
+  { name: "Google AI for Content Creation", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-content.png", url: "https://www.credly.com/badges/06a84815-0d6a-4e44-871a-22e8f4a7aa09/public_url", linkLabel: "Credential" },
+  { name: "Google AI for Data Analysis", issuer: "Coursera", date: "12/13/2026", badge: "assets/badges/ai-data.png", url: "https://www.credly.com/badges/9fa960f6-279b-4ea3-ac33-afe318a30a31/public_url", linkLabel: "Credential" },
+  { name: "Google AI for App Building", issuer: "Coursera", date: "12/19/2026", badge: "assets/badges/ai-app.png", url: "https://www.credly.com/badges/ca859b6f-a3f0-4bd6-820b-3f90138a7619/public_url", linkLabel: "Credential" },
+  { name: "Google AI for App Deployment", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-deploy.png", url: "https://www.credly.com/badges/44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5/public_url", linkLabel: "Credential" },
+  { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-professional.png", url: "", linkLabel: "Credential" }
 ];
 
 /* ===== part 3: project details ===== */
@@ -423,12 +437,28 @@ const PROJECTS = [
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 
+  // PDF modal
+  var pdfDlg=$('#pdfDlg'), pdfFrame=$('#pdfFrame'), pdfTab=$('#pdfTab'), pdfDownload=$('#pdfDownload');
+  function openPdf(url){
+    pdfFrame.src=url;
+    pdfTab.href=url;
+    pdfDownload.href=url;
+    pdfDlg.showModal();
+  }
+  $('#pdfClose').addEventListener('click',function(){pdfDlg.close();pdfFrame.src=''});
+  pdfDlg.addEventListener('click',function(e){if(e.target===pdfDlg){pdfDlg.close();pdfFrame.src=''}});
+
   // links from CONFIG
   $$('[data-config]').forEach(function(a){
     var k=a.getAttribute('data-config'),v=CONFIG[k]; if(!v) return;
+    if(k==='resume'){
+      var encoded=encodeURI(v);
+      a.addEventListener('click',function(){openPdf(encoded)});
+      a.hidden=false;
+      return;
+    }
     if(k==='github') a.href=/^https?:\/\//i.test(v)?v:'https://github.com/'+v.replace(/^\/+|\/+$/g,'');
     else if(k==='email') a.href='mailto:'+v;
-    else if(k==='resume') a.href=encodeURI(v);
     else a.href=v;
     if(k!=='email'){a.target='_blank';a.rel='noopener noreferrer';}
     if(!a.textContent.trim()) a.textContent=v;
@@ -512,7 +542,7 @@ const PROJECTS = [
   $('#dClose').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
-  // certificates and badges (assets/badges/ cards + verification links)
+  // certificates and badges (assets/badges/ cards + credential links)
   var cg=$('#certGrid');
   if(!CERTS.length){$('#certificates').hidden=true;$('#navCerts').hidden=true}
   CERTS.forEach(function(c){
@@ -525,7 +555,7 @@ const PROJECTS = [
     }
     var t=el('div'); t.appendChild(el('h3',null,c.name)); t.appendChild(el('p',null,c.issuer));
     var q=el('p',/progress/i.test(c.date)?'prog':null,c.date); t.appendChild(q);
-    if(c.url){var a=el('a',null,'Verify badge');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';t.appendChild(a)}
+    if(c.url){var a=el('a',null,c.linkLabel||'Credential');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';t.appendChild(a)}
     d.appendChild(m); d.appendChild(t);
     cg.appendChild(d);
   });
