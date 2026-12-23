@@ -127,7 +127,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .cert p{margin:0;font-size:.9rem;color:var(--muted)}
 .cert a{font-size:.9rem}
 .cert .prog{color:var(--accent);font-weight:600}
-.cert.embed{padding:10px;justify-content:center}
 .credly-link{margin-top:18px}
 
 /* skills */
@@ -257,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <ol class="tl">
         <li class="reveal"><div class="when">March 2025 – present</div><div><h3>Bachelor of Computer Science (Hons.), UiTM</h3><p>Perak Branch, Tapah Campus. Dean's List in every semester so far.</p></div></li>
         <li class="reveal"><div class="when">December 2026</div><div><h3>SULAM project: ThinkBeforeYouTrustAI</h3><p>Activity committee member and facilitator at Yayasan Amanah An-Nur Maisarah. Guided kids through AI activities such as writing prompts, and helped run a Robo-Navigator blindfold command game.</p></div></li>
-        <li class="reveal"><div class="when">2026</div><div><h3>MDIT Datathon 2026</h3><p>Joined a four-member team and worked on the data engineering for GRADWISE. Learned Power BI basics at the competition briefing.</p></div></li>
+        <li class="reveal"><div class="when">December 2026</div><div><h3>MDIT Datathon 2026</h3><p>Joined a four-member team and worked on the data engineering for GRADWISE. Learned Power BI basics at the competition briefing.</p></div></li>
         <li class="reveal"><div class="when">September 2024 – February 2025</div><div><h3>IT Intern, Meru Valley Resort Berhad</h3><p>Supported staff with hardware, software and network issues, and helped maintain computer systems and records.</p></div></li>
         <li class="reveal"><div class="when">October 2022 – February 2025</div><div><h3>Diploma in Computer Science, UiTM</h3><p>Perak Branch, Tapah Campus.</p></div></li>
       </ol>
@@ -290,8 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </dialog>
 
 <script>
-/* ===== EDIT THIS BLOCK ONLY (part 1: links) =====
-   Leave a value as "" to hide its link. */
+/* ===== EDIT THIS BLOCK ONLY (part 1: links) ===== */
 const CONFIG = {
   github: "alisa-maisara",
   linkedin: "https://www.linkedin.com/in/alisa-maisara-1970652a6",
@@ -310,22 +308,19 @@ const CONFIG = {
 };
 
 /* ===== part 2: certificates and badges =====
-   name, issuer, date ("In progress" if unfinished), url (verify link)
-   badge: path to a badge picture you saved, e.g. "assets/ai-security-path-badge.png" (or "" for a letter box)
-   credlyId: Credly badge UUID ONLY (e.g. "09d3d155-6eed-4848-b231-5f130e658e88").
-             Leave "" to render a card with badge + url instead. */
+   All badge images live under assets/badges/. */
 const CERTS = [
-  { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url", credlyId: "09d3d155-6eed-4848-b231-5f130e658e88" },
-  { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/ai-security-path-badge.png", url: "", credlyId: "" },
-  { name: "Google AI Fundamental", issuer: "Coursera", date: "12/14/2026", badge: "", url: "https://www.credly.com/badges/bfd4819f-8a54-4ac7-a2c8-2c2321585fbd/public_url", credlyId: "bfd4819f-8a54-4ac7-a2c8-2c2321585fbd" },
-  { name: "Google AI for Brainstorming and Planning", issuer: "Coursera", date: "12/14/2026", badge: "", url: "https://www.credly.com/badges/324d549d-9fed-4919-8f52-3aff5809d22e/public_url", credlyId: "324d549d-9fed-4919-8f52-3aff5809d22e" },
-  { name: "Google AI for Research and Insights", issuer: "Coursera", date: "12/17/2026", badge: "", url: "https://www.credly.com/badges/52c545ec-0471-44a7-b818-12f7adf2dab6/public_url", credlyId: "52c545ec-0471-44a7-b818-12f7adf2dab6" },
-  { name: "Google AI for Writing and Communicating", issuer: "Coursera", date: "12/17/2026", badge: "", url: "https://www.credly.com/badges/97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1/public_url", credlyId: "97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1" },
-  { name: "Google AI for Content Creation", issuer: "Coursera", date: "12/20/2026", badge: "", url: "https://www.credly.com/badges/06a84815-0d6a-4e44-871a-22e8f4a7aa09/public_url", credlyId: "06a84815-0d6a-4e44-871a-22e8f4a7aa09" },
-  { name: "Google AI for Data Analysis", issuer: "Coursera", date: "12/13/2026", badge: "", url: "https://www.credly.com/badges/9fa960f6-279b-4ea3-ac33-afe318a30a31/public_url", credlyId: "9fa960f6-279b-4ea3-ac33-afe318a30a31" },
-  { name: "Google AI for App Building", issuer: "Coursera", date: "12/19/2026", badge: "", url: "https://www.credly.com/badges/ca859b6f-a3f0-4bd6-820b-3f90138a7619/public_url", credlyId: "ca859b6f-a3f0-4bd6-820b-3f90138a7619" },
-  { name: "Google AI for App Deployment", issuer: "Coursera", date: "12/20/2026", badge: "", url: "https://www.credly.com/badges/44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5/public_url", credlyId: "44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5" },
-  { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "", url: "", credlyId: "" }
+  { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "assets/badges/cisco-intro-cybersecurity.png", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url" },
+  { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/badges/ai-security-path-badge.png", url: "" },
+  { name: "Google AI Fundamental", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/google-ai-fundamental.png", url: "https://www.credly.com/badges/bfd4819f-8a54-4ac7-a2c8-2c2321585fbd/public_url" },
+  { name: "Google AI for Brainstorming and Planning", issuer: "Coursera", date: "12/14/2026", badge: "assets/badges/google-ai-brainstorming.png", url: "https://www.credly.com/badges/324d549d-9fed-4919-8f52-3aff5809d22e/public_url" },
+  { name: "Google AI for Research and Insights", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/google-ai-research.png", url: "https://www.credly.com/badges/52c545ec-0471-44a7-b818-12f7adf2dab6/public_url" },
+  { name: "Google AI for Writing and Communicating", issuer: "Coursera", date: "12/17/2026", badge: "assets/badges/google-ai-writing.png", url: "https://www.credly.com/badges/97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1/public_url" },
+  { name: "Google AI for Content Creation", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/google-ai-content.png", url: "https://www.credly.com/badges/06a84815-0d6a-4e44-871a-22e8f4a7aa09/public_url" },
+  { name: "Google AI for Data Analysis", issuer: "Coursera", date: "12/13/2026", badge: "assets/badges/google-ai-data.png", url: "https://www.credly.com/badges/9fa960f6-279b-4ea3-ac33-afe318a30a31/public_url" },
+  { name: "Google AI for App Building", issuer: "Coursera", date: "12/19/2026", badge: "assets/badges/google-ai-app-building.png", url: "https://www.credly.com/badges/ca859b6f-a3f0-4bd6-820b-3f90138a7619/public_url" },
+  { name: "Google AI for App Deployment", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/google-ai-app-deployment.png", url: "https://www.credly.com/badges/44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5/public_url" },
+  { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-professional-certificate.png", url: "" }
 ];
 
 /* ===== part 3: project details ===== */
@@ -435,7 +430,7 @@ const PROJECTS = [
     else if(k==='email') a.href='mailto:'+v;
     else if(k==='resume') a.href=encodeURI(v);
     else a.href=v;
-    if(k!=='resume'&&k!=='email'){a.target='_blank';a.rel='noopener';}
+    if(k!=='email'){a.target='_blank';a.rel='noopener noreferrer';}
     if(!a.textContent.trim()) a.textContent=v;
     a.hidden=false;
   });
@@ -466,7 +461,7 @@ const PROJECTS = [
     b.appendChild(k); b.appendChild(el('h3',null,p.title)); b.appendChild(el('p','sum',p.summary)); b.appendChild(el('p','tech',p.tech.join(', ')));
     var m=el('button','more','View details'); m.type='button'; m.setAttribute('aria-label','View details of '+p.title); m.addEventListener('click',function(){openP(p)});
     var row=el('div','btnrow'); row.style.cssText='display:flex;gap:16px;align-items:baseline;margin-top:auto'; m.style.marginTop='0'; row.appendChild(m);
-    if(p.demo&&CONFIG.kokotrackUrl){var dl=el('a',null,'Live demo');dl.href=CONFIG.kokotrackUrl;dl.target='_blank';dl.rel='noopener';dl.style.fontWeight='600';row.appendChild(dl)}
+    if(p.demo&&CONFIG.kokotrackUrl){var dl=el('a',null,'Live demo');dl.href=CONFIG.kokotrackUrl;dl.target='_blank';dl.rel='noopener noreferrer';dl.style.fontWeight='600';row.appendChild(dl)}
     b.appendChild(row); c.appendChild(th); c.appendChild(b); grid.appendChild(c);
   });
 
@@ -499,7 +494,7 @@ const PROJECTS = [
     if(p.demo){
       var dm=el('div','demo'); dm.appendChild(el('strong',null,'Try the live demo'));
       var ol=el('ol'); ['Open the live system.','Click Student / Parent Login or Teacher Login.','Enter a username below (or the matrix number or staff ID) and the password.','Look around. It uses made-up data, so please do not enter real personal details.'].forEach(function(t){ol.appendChild(el('li',null,t))}); dm.appendChild(ol);
-      if(CONFIG.kokotrackUrl){var la=el('a','btn','Open KokoTrack');la.href=CONFIG.kokotrackUrl;la.target='_blank';la.rel='noopener';var lw=el('p');lw.style.margin='0 0 14px';lw.appendChild(la);dm.appendChild(lw)}
+      if(CONFIG.kokotrackUrl){var la=el('a','btn','Open KokoTrack');la.href=CONFIG.kokotrackUrl;la.target='_blank';la.rel='noopener noreferrer';var lw=el('p');lw.style.margin='0 0 14px';lw.appendChild(la);dm.appendChild(lw)}
       function tbl(t,rows,c3){var tb=el('table');var hd=el('tr');['Username',c3[0],c3[1]].forEach(function(x){hd.appendChild(el('th',null,x))});tb.appendChild(hd);rows.forEach(function(r){var tr=el('tr');var u=el('td');u.appendChild(el('code',null,r[0]));tr.appendChild(u);var i=el('td');i.appendChild(el('code',null,r[1]));tr.appendChild(i);tr.appendChild(el('td',null,r[2]));tb.appendChild(tr)});dm.appendChild(el('strong',null,t));var sc=el('div');sc.style.overflowX='auto';sc.appendChild(tb);dm.appendChild(sc)}
       tbl('Student accounts',p.demo.students,['Matrix number','Name']);
       tbl('Teacher accounts',p.demo.teachers,['Staff ID','Position']);
@@ -511,36 +506,30 @@ const PROJECTS = [
     body.appendChild(el('h4',null,'Built with'));
     var ch=el('ul','chips');p.tech.forEach(function(t){ch.appendChild(el('li',null,t))});body.appendChild(ch);
     if(p.note) body.appendChild(el('div','dnote',p.note));
-    var u=repoUrl(p.repo); if(u){var a=el('a',null,'View the code on GitHub');a.href=u;a.target='_blank';a.rel='noopener';var w=el('p');w.style.marginTop='18px';w.appendChild(a);body.appendChild(w);}
+    var u=repoUrl(p.repo); if(u){var a=el('a',null,'View the code on GitHub');a.href=u;a.target='_blank';a.rel='noopener noreferrer';var w=el('p');w.style.marginTop='18px';w.appendChild(a);body.appendChild(w);}
     dlg.showModal(); dlg.scrollTop=0;
   }
   $('#dClose').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
-  // certificates and badges
-  var cg=$('#certGrid'), embeds=false;
+  // certificates and badges (assets/badges/ cards + verification links)
+  var cg=$('#certGrid');
   if(!CERTS.length){$('#certificates').hidden=true;$('#navCerts').hidden=true}
   CERTS.forEach(function(c){
     var d=el('div','cert reveal');
-    if(c.credlyId){
-      d.className+=' embed'; var w=el('div'); w.setAttribute('data-iframe-width','150'); w.setAttribute('data-iframe-height','270');
-      w.setAttribute('data-share-badge-id',c.credlyId); w.setAttribute('data-share-badge-host','https://www.credly.com'); d.appendChild(w); embeds=true;
-    }else{
-      var mk=el('div','badge-mark',(c.issuer||c.name).charAt(0)); mk.setAttribute('aria-hidden','true');
-      var m=mk;
-      if(c.badge){
-        m=el('img','badge-img'); m.src=c.badge; m.alt=c.name+' badge'; m.loading='lazy';
-        m.addEventListener('error',function(){m.replaceWith(mk)});
-      }
-      var t=el('div'); t.appendChild(el('h3',null,c.name)); t.appendChild(el('p',null,c.issuer));
-      var q=el('p',/progress/i.test(c.date)?'prog':null,c.date); t.appendChild(q);
-      if(c.url){var a=el('a',null,'Verify badge');a.href=c.url;a.target='_blank';a.rel='noopener';t.appendChild(a)}
-      d.appendChild(m); d.appendChild(t);
+    var mk=el('div','badge-mark',(c.issuer||c.name).charAt(0)); mk.setAttribute('aria-hidden','true');
+    var m=mk;
+    if(c.badge){
+      m=el('img','badge-img'); m.src=c.badge; m.alt=c.name+' badge'; m.loading='lazy';
+      m.addEventListener('error',function(){m.replaceWith(mk)});
     }
+    var t=el('div'); t.appendChild(el('h3',null,c.name)); t.appendChild(el('p',null,c.issuer));
+    var q=el('p',/progress/i.test(c.date)?'prog':null,c.date); t.appendChild(q);
+    if(c.url){var a=el('a',null,'Verify badge');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';t.appendChild(a)}
+    d.appendChild(m); d.appendChild(t);
     cg.appendChild(d);
   });
-  if(embeds){var s=document.createElement('script');s.async=true;s.src='https://cdn.credly.com/assets/utilities/embed.js';document.body.appendChild(s)}
-  if(CONFIG.credly){var ca=$('#credlyAll');ca.href=CONFIG.credly;ca.target='_blank';ca.rel='noopener';ca.hidden=false}
+  if(CONFIG.credly){var ca=$('#credlyAll');ca.href=CONFIG.credly;ca.target='_blank';ca.rel='noopener noreferrer';ca.hidden=false}
 
   // theme
   var root=document.documentElement;
@@ -571,4 +560,4 @@ const PROJECTS = [
 })();
 </script>
 </body>
-</html>s
+</html>
