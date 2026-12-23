@@ -185,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
   <div class="wrap">
-    <div class="hero">
+    <section class="hero" id="about" aria-label="Introduction">
       <div>
         <p class="hello">Hello, I'm</p>
         <h1>Nur Alisa Maisara</h1>
@@ -201,9 +201,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="photo">
         <div class="mono" aria-hidden="true">NA</div>
-        <img id="profilePhoto" src="assets/profile.jpg" alt="Portrait of Nur Alisa Maisara" hidden>
+        <img id="profilePhoto" src="assets/alisa-profile.jpg" alt="Portrait of Nur Alisa Maisara" hidden>
       </div>
-    </div>
+    </section>
     <div class="facts reveal">
       <div><b>8</b><span>university projects</span></div>
       <div><b>Dean's List</b><span>every semester so far</span></div>
@@ -293,27 +293,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ===== EDIT THIS BLOCK ONLY (part 1: links) =====
    Leave a value as "" to hide its link. */
 const CONFIG = {
-  github:   "",   // your GitHub username, e.g. "alisa-maisara"
+  github: "alisa-maisara",
   linkedin: "https://www.linkedin.com/in/alisa-maisara-1970652a6",
-  email:    "alisamaisaraa02@gmail.com",
-  resume:   "",   // e.g. "resume.pdf" (put the PDF next to index.html)
-  kokotrackUrl: "https://kokotrack.freehosting.dev/KokoTrack/landingPage.php",  // your hosted KokoTrack address, e.g. "https://kokotrack.example.com" ("" hides the Live demo link)
-  credly:   "",   // your public Credly profile URL, e.g. "https://www.credly.com/users/your-name"
-  repos: { kokotrack:"", lumena:"", klezcar:"", chatbot:"", plant:"", heart:"" }  // repo names; "" hides the link
+  email: "alisamaisaraa02@gmail.com",
+  resume: "INTERNSHIP_RESUME_NUR_ALISA_MAISARA_BINTI_NORAZMI.pdf",
+  kokotrackUrl: "https://kokotrack.freehosting.dev/KokoTrack/landingPage.php",
+  credly: "",
+  repos: {
+    kokotrack: "KokoTrack",
+    lumena: "lumena-home",
+    klezcar: "KLezcar-Car-Rental-System",
+    chatbot: "ai-career-path-planner",
+    plant: "",
+    heart: "heart-disease-prediction"
+  }
 };
 
 /* ===== part 2: certificates and badges =====
    name, issuer, date ("In progress" if unfinished), url (verify link)
-   badge:   path to a badge picture you saved, e.g. "assets/badges/ibm-ai.png" (or "" for a letter box)
-   credlyId: the long badge ID from your Credly badge page. If you fill this in, Credly's own official
-             badge widget is shown instead (it stays up to date). Leave "" if you use badge + url instead.
-   Delete the sample line and add yours. The section hides itself if the list is empty. */
+   badge: path to a badge picture you saved, e.g. "assets/badges/ibm-ai.png" (or "" for a letter box)
+   credlyId: Credly badge UUID ONLY (e.g. "09d3d155-6eed-4848-b231-5f130e658e88").
+             Leave "" to render a card with badge + url instead. */
 const CERTS = [
-  { name: "AI Professional Certificate", issuer: "Coursera", date: "In progress", badge: "", url: "", credlyId: "" }
+  { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url", credlyId: "09d3d155-6eed-4848-b231-5f130e658e88" },
+  { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/ai-security-path-badge.png", url: "", credlyId: "" },
+  { name: "Google AI Fundamental", issuer: "Coursera", date: "12/14/2026", badge: "", url: "https://www.credly.com/badges/bfd4819f-8a54-4ac7-a2c8-2c2321585fbd/public_url", credlyId: "bfd4819f-8a54-4ac7-a2c8-2c2321585fbd" },
+  { name: "Google AI for Brainstorming and Planning", issuer: "Coursera", date: "12/14/2026", badge: "", url: "https://www.credly.com/badges/324d549d-9fed-4919-8f52-3aff5809d22e/public_url", credlyId: "324d549d-9fed-4919-8f52-3aff5809d22e" },
+  { name: "Google AI for Research and Insights", issuer: "Coursera", date: "12/17/2026", badge: "", url: "https://www.credly.com/badges/52c545ec-0471-44a7-b818-12f7adf2dab6/public_url", credlyId: "52c545ec-0471-44a7-b818-12f7adf2dab6" },
+  { name: "Google AI for Writing and Communicating", issuer: "Coursera", date: "12/17/2026", badge: "", url: "https://www.credly.com/badges/97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1/public_url", credlyId: "97d35bf4-9b9b-47a1-8e96-94d5dabfd9c1" },
+  { name: "Google AI for Content Creation", issuer: "Coursera", date: "12/20/2026", badge: "", url: "https://www.credly.com/badges/06a84815-0d6a-4e44-871a-22e8f4a7aa09/public_url", credlyId: "06a84815-0d6a-4e44-871a-22e8f4a7aa09" },
+  { name: "Google AI for Data Analysis", issuer: "Coursera", date: "12/13/2026", badge: "", url: "https://www.credly.com/badges/9fa960f6-279b-4ea3-ac33-afe318a30a31/public_url", credlyId: "9fa960f6-279b-4ea3-ac33-afe318a30a31" },
+  { name: "Google AI for App Building", issuer: "Coursera", date: "12/19/2026", badge: "", url: "https://www.credly.com/badges/ca859b6f-a3f0-4bd6-820b-3f90138a7619/public_url", credlyId: "ca859b6f-a3f0-4bd6-820b-3f90138a7619" },
+  { name: "Google AI for App Deployment", issuer: "Coursera", date: "12/20/2026", badge: "", url: "https://www.credly.com/badges/44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5/public_url", credlyId: "44ce6aa1-a9ce-4853-bf0f-05798ccf3ea5" },
+  { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "", url: "", credlyId: "" }
 ];
 
-/* ===== part 3: project details =====
-   You can edit any text here. "learned" is for what you learned or found hard; it only shows when you fill it in. */
+/* ===== part 3: project details ===== */
 const PROJECTS = [
   { id:"kokotrack", cat:["web"], status:"In progress", kind:"Final year project",
     title:"KokoTrack: PAJSK Management System",
@@ -382,7 +397,7 @@ const PROJECTS = [
     features:["Career track and skill self-rating","Adaptive mock interview with feedback","Assessment report with an overall readiness score, an experience tier and a table of skill gaps","Learning roadmap generated by AI"],
     role:["Came up with the idea and the features","Designed the interface","Drew the system flowchart"],
     tech:["Python","CustomTkinter","Gemini API"],
-    images:[["assets/chatbot-interview.png","AI Career Path Planner, Mock Interview tab, showing an adaptive interview question and feedback","Mock interview"],["assets/chatbot-report.png","Skill assessment report with an overall readiness score, experience tier and a table of skill gaps","Assessment report"],["assets/chatbot-roadmap.png","Learning Roadmap tab showing an AI-generated learning plan with links","Learning roadmap"]],
+    images:[["assets/chatbot-interview.png","AI Career Path Planner, Mock Interview tab, showing an adaptive interview question and feedback","Mock interview"],["assets/chatbot-report.png","Skill assessment report with an overall readiness score, an experience tier and a table of skill gaps","Assessment report"],["assets/chatbot-roadmap.png","Learning Roadmap tab showing an AI-generated learning plan with links","Learning roadmap"]],
     note:"", learned:[], repo:"chatbot" },
 
   { id:"plant", cat:["data"], status:"", kind:"Group project · CSC649",
@@ -416,18 +431,26 @@ const PROJECTS = [
   // links from CONFIG
   $$('[data-config]').forEach(function(a){
     var k=a.getAttribute('data-config'),v=CONFIG[k]; if(!v) return;
-    a.href=(k==='github')?'https://github.com/'+v:(k==='email')?'mailto:'+v:v;
+    if(k==='github') a.href=/^https?:\/\//i.test(v)?v:'https://github.com/'+v.replace(/^\/+|\/+$/g,'');
+    else if(k==='email') a.href='mailto:'+v;
+    else if(k==='resume') a.href=encodeURI(v);
+    else a.href=v;
     if(k!=='resume'&&k!=='email'){a.target='_blank';a.rel='noopener';}
     if(!a.textContent.trim()) a.textContent=v;
     a.hidden=false;
   });
   if(CONFIG.email){var et=document.getElementById('emailText');if(et)et.hidden=false}
-  function repoUrl(k){return (k&&CONFIG.repos[k]&&CONFIG.github)?'https://github.com/'+CONFIG.github+'/'+CONFIG.repos[k]:''}
+  function repoUrl(k){
+    var r=k&&CONFIG.repos[k]; if(!r) return '';
+    if(/^https?:\/\//i.test(r)) return r;
+    if(!CONFIG.github) return '';
+    var base=/^https?:\/\//i.test(CONFIG.github)?CONFIG.github.replace(/\/+$/,''):'https://github.com/'+CONFIG.github.replace(/^\/+|\/+$/g,'');
+    return base+'/'+r.replace(/^\/+/,'');
+  }
 
-  // profile photo (shown only if assets/profile.jpg exists)
+  // profile photo (shown only if assets/alisa-profile.jpg exists)
   var ph=$('#profilePhoto');
   ph.addEventListener('load',function(){ph.hidden=false;$('.photo .mono').hidden=true});
-  ph.src='assets/profile.jpg';
 
   // project cards
   var grid=$('#grid');
