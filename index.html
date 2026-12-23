@@ -108,7 +108,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .keyfacts div:last-child{border-right:0}
 .keyfacts b{display:block;font:700 1.15rem Georgia,serif}
 .keyfacts span{font-size:.82rem;color:var(--muted)}
-.demo{border:1px solid var(--accent);padding:14px 16px;margin-top:6px;background:var(--soft)}
+.demo{border:1px solid var(--accent);padding:14px 16px;margin-top:16px;background:var(--soft)}
 .demo ol{margin:6px 0 12px;padding-left:1.2em}
 .demo table{width:100%;min-width:430px;border-collapse:collapse;font-size:.92rem;margin:6px 0 12px}
 .demo th,.demo td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
@@ -311,7 +311,7 @@ const CONFIG = {
 
 /* ===== part 2: certificates and badges =====
    name, issuer, date ("In progress" if unfinished), url (verify link)
-   badge: path to a badge picture you saved, e.g. "assets/badges/ibm-ai.png" (or "" for a letter box)
+   badge: path to a badge picture you saved, e.g. "assets/ai-security-path-badge.png" (or "" for a letter box)
    credlyId: Credly badge UUID ONLY (e.g. "09d3d155-6eed-4848-b231-5f130e658e88").
              Leave "" to render a card with badge + url instead. */
 const CERTS = [
@@ -339,7 +339,7 @@ const PROJECTS = [
     role:["Wrote the PAJSK scoring rules, grades and the printable result page","Built KokoBot with the Gemini API, with a daily limit of 20 questions per student and a daily limit for the whole school so the free quota is not exceeded"],
     tech:["PHP","MySQL","JavaScript","HTML/CSS","Gemini API"],
     images:[["assets/kokotrack-landing.jpg","KokoTrack landing page: welcome banner with student and teacher login buttons and four key figures","Landing page"],["assets/kokotrack-scoring.jpg","KokoTrack scoring section: a table of the six assessment elements and their maximum marks, adding up to 110","How marks are calculated"],["assets/kokotrack-logo.png","KokoTrack logo: a graduation cap above an open book","Logo",true]],
-    note:"The system is hosted online with made-up school data. Use the demo accounts above to log in. The free host can be slow to wake up, so wait a few seconds if the page is slow. The code is not on GitHub yet.",
+    note:"The system is hosted online with made-up school data. Use the demo accounts above to log in. The free host can be slow to wake up, so wait a few seconds if the page is slow. Keep the KokoTrack repository private until passwords and API keys are removed.",
     demo:{ password:"KokoTrack@2026",
       students:[["mohd.zikri2001","DS2022001","Mohd Zikri"],["mohd.safwan2002","DS2022002","Mohd Safwan"],["ahmad.azim2003","DS2022003","Ahmad Azim"],["nurul.fatin2004","DS2022004","Nurul Fatin"],["lau.wei2005","DS2022005","Lau Wei"]],
       teachers:[["mohd.rizal","T001","Principal"],["siti.aminah","T002","Co-curriculum senior assistant"],["tan.boon","T003","Administration senior assistant"],["rajesh.krishnan","T004","Student affairs senior assistant"],["nurul.huda","T005","Malay language teacher"]] },
@@ -451,6 +451,7 @@ const PROJECTS = [
   // profile photo (shown only if assets/alisa-profile.jpg exists)
   var ph=$('#profilePhoto');
   ph.addEventListener('load',function(){ph.hidden=false;$('.photo .mono').hidden=true});
+  ph.addEventListener('error',function(){ph.hidden=true;$('.photo .mono').hidden=false});
 
   // project cards
   var grid=$('#grid');
@@ -525,8 +526,12 @@ const PROJECTS = [
       d.className+=' embed'; var w=el('div'); w.setAttribute('data-iframe-width','150'); w.setAttribute('data-iframe-height','270');
       w.setAttribute('data-share-badge-id',c.credlyId); w.setAttribute('data-share-badge-host','https://www.credly.com'); d.appendChild(w); embeds=true;
     }else{
-      var m; if(c.badge){m=el('img','badge-img');m.src=c.badge;m.alt=c.name+' badge';m.loading='lazy'}
-      else{m=el('div','badge-mark',(c.issuer||c.name).charAt(0));m.setAttribute('aria-hidden','true')}
+      var mk=el('div','badge-mark',(c.issuer||c.name).charAt(0)); mk.setAttribute('aria-hidden','true');
+      var m=mk;
+      if(c.badge){
+        m=el('img','badge-img'); m.src=c.badge; m.alt=c.name+' badge'; m.loading='lazy';
+        m.addEventListener('error',function(){m.replaceWith(mk)});
+      }
       var t=el('div'); t.appendChild(el('h3',null,c.name)); t.appendChild(el('p',null,c.issuer));
       var q=el('p',/progress/i.test(c.date)?'prog':null,c.date); t.appendChild(q);
       if(c.url){var a=el('a',null,'Verify badge');a.href=c.url;a.target='_blank';a.rel='noopener';t.appendChild(a)}
@@ -566,4 +571,4 @@ const PROJECTS = [
 })();
 </script>
 </body>
-</html>
+</html>s
