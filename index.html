@@ -87,10 +87,13 @@ h2{font-size:1.6rem;margin:0 0 6px}
 
 /* dialog */
 dialog{border:1px solid var(--accent);background:var(--bg);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh;overflow:auto}
+dialog.pdf-dlg{width:min(980px,96vw);height:90vh;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
 .dhead .kind{margin:0}
+.dactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dbody{padding:22px 24px 28px}
+.pdf-frame{flex:1;width:100%;height:100%;border:0;background:#fff}
 .dbody h2{font-size:1.7rem;margin:0 0 10px}
 .dbody h4{margin:22px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .dbody ul{margin:0;padding-left:1.15em}
@@ -143,6 +146,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .tl h3{margin:0 0 2px;font-size:1.05rem}
 .tl p{margin:0;color:var(--muted)}
 
+/* sulam photo strip */
+.tl-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.tl-gallery button{padding:0;border:1px solid var(--line);background:var(--soft);cursor:pointer;overflow:hidden;aspect-ratio:4/3;transition:border-color .2s,transform .2s}
+.tl-gallery button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tl-gallery img{width:100%;height:100%;object-fit:cover}
+
 footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #toTop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;color:var(--accent);border:1px solid var(--accent);background:var(--bg);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -189,10 +198,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="hello">Hello, I'm</p>
         <h1>Nur Alisa Maisara</h1>
         <p class="lead">Final-year Computer Science student at UiTM Perak Branch, Tapah Campus. I build web, mobile and data projects, and I use AI coding assistants and review what they write.</p>
-        <p class="status">Looking for a 14-week internship, 15 March to 18 June 2027, in software or web development, data analysis, or other IT roles. Preferred locations: Kedah, Penang and Ipoh.</p>
+        <p class="status">Looking for a 14-week internship, 15 March to 18 June 2027, in software or web development, data analysis, or other IT roles. Preferred locations: Perak (Ipoh), Penang, and Kedah — open to relocating to Kuala Lumpur and other states.</p>
         <div class="links-row">
           <a class="btn" href="#projects">See my projects</a>
-          <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
+          <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
           <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
           <a class="btn ghost" data-config="email" href="#" hidden>Email me</a>
           <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
@@ -255,7 +264,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="sub">Education, experience and community work.</p>
       <ol class="tl">
         <li class="reveal"><div class="when">March 2025 – present</div><div><h3>Bachelor of Computer Science (Hons.), UiTM</h3><p>Perak Branch, Tapah Campus. Current CGPA: 3.75.</p></div></li>
-        <li class="reveal"><div class="when">December 2026</div><div><h3>SULAM project: ThinkBeforeYouTrustAI</h3><p>Activity committee member and facilitator at Yayasan Amanah An-Nur Maisarah. Guided kids through AI activities such as writing prompts, and helped run a Robo-Navigator blindfold command game.</p></div></li>
+        <li class="reveal">
+          <div class="when">December 2026</div>
+          <div>
+            <h3>SULAM project: ThinkBeforeYouTrustAI</h3>
+            <p>Activity committee member and facilitator at Yayasan Amanah An-Nur Maisarah. Guided kids through AI activities such as writing prompts, and helped run a Robo-Navigator blindfold command game.</p>
+            <div class="tl-gallery" id="sulamGallery" aria-label="SULAM project photos"></div>
+          </div>
+        </li>
         <li class="reveal"><div class="when">December 2026</div><div><h3>MDIT Datathon 2026</h3><p>Joined a four-member team and worked on the data engineering for GRADWISE. Learned Power BI basics at the competition briefing.</p></div></li>
         <li class="reveal"><div class="when">September 2024 – February 2025</div><div><h3>IT Intern, Meru Valley Resort Berhad</h3><p>Supported staff with hardware, software and network issues, and helped maintain computer systems and records.</p></div></li>
         <li class="reveal"><div class="when">October 2022 – February 2025</div><div><h3>Diploma in Computer Science, UiTM</h3><p>Perak Branch, Tapah Campus.</p></div></li>
@@ -266,13 +282,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <h2 id="contact-h">Contact</h2>
-      <p class="sub">Available for a 14-week internship from 15 March to 18 June 2027 (preferred locations: Kedah, Penang, and Ipoh). Email or LinkedIn both work.</p>
+      <p class="sub">Available for a 14-week internship from 15 March to 18 June 2027 (preferred: Perak, Penang, and Kedah; open to Kuala Lumpur and other states). Email or LinkedIn both work.</p>
       <p id="emailText" hidden style="margin:0 0 16px"><b>Email:</b> <a data-config="email" href="#"></a></p>
       <div class="links-row">
         <a class="btn" data-config="email" href="#" hidden>Email me</a>
         <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
         <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
-        <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
+        <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
       </div>
     </div>
   </section>
@@ -288,13 +304,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="dbody" id="dBody"></div>
 </dialog>
 
+<dialog id="pdfDlg" class="pdf-dlg" aria-labelledby="pdfTitle">
+  <div class="dhead">
+    <p class="kind" id="pdfTitle">Resume (PDF)</p>
+    <div class="dactions">
+      <a class="tbtn" id="pdfDownload" href="#" download style="text-decoration:none">Download PDF</a>
+      <a class="tbtn" id="pdfTab" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open in new tab</a>
+      <button class="tbtn" id="pdfClose" type="button">Close</button>
+    </div>
+  </div>
+  <iframe class="pdf-frame" id="pdfFrame" title="Resume PDF preview"></iframe>
+</dialog>
+
 <script>
 /* ===== EDIT THIS BLOCK ONLY (part 1: links) ===== */
 const CONFIG = {
   github: "alisa-maisara",
   linkedin: "https://www.linkedin.com/in/alisa-maisara-1970652a6",
   email: "alisamaisaraa02@gmail.com",
-  resume: "INTERNSHIP_RESUME_NUR ALISA MAISARA BINTI NORAZMI.pdf",
+  resume: "INTERNSHIP_RESUME_NUR_ALISA_MAISARA_BINTI_NORAZMI.pdf",
   kokotrackUrl: "https://kokotrack.freehosting.dev/KokoTrack/landingPage.php",
   credly: "",
   repos: {
@@ -307,7 +335,18 @@ const CONFIG = {
   }
 };
 
-/* ===== part 2: certificates and badges ===== */
+/* ===== part 2: SULAM photos =====
+   Add/remove entries or rename paths to match the files you upload under assets/. */
+const SULAM_IMAGES = [
+  ["assets/prepare.jpg", "SULAM ThinkBeforeYouTrustAI", "Preparing Activities Prop"],
+  ["assets/sulam 5.jpg", "Guiding students during the AI prompt writing activity", "Prompt writing activity"],
+  ["assets/sulam 6.jpg", "Prompt used by students to combine two animals to a funny creature", "AI-Prompt"]
+  ["assets/sulam 2.jpg", "Running the Robo-Navigator blindfold command game", "Robo-Navigator game"]
+  ["assets/sulam 4.jpg", "SULAM ThinkBeforeYouTrustAI session photo", "Group photo"],
+  ["assets/sulam-2.jpg", "SULAM ThinkBeforeYouTrustAI comittee session photo", "Activity Comittee"],
+];
+
+/* ===== part 3: certificates and badges ===== */
 const CERTS = [
   { name: "Introduction to Cybersecurity", issuer: "Cisco", date: "11/9/2026", badge: "assets/badges/introduction-to-cybersecurity.png", url: "https://www.credly.com/badges/09d3d155-6eed-4848-b231-5f130e658e88/public_url", linkLabel: "Credential" },
   { name: "AI Security Learning path", issuer: "TryHackMe", date: "11/17/2026", badge: "assets/badges/ai-security-path-badge.png", url: "", linkLabel: "Credential" },
@@ -322,27 +361,18 @@ const CERTS = [
   { name: "AI Professional Certificate", issuer: "Coursera", date: "12/20/2026", badge: "assets/badges/ai-professional.png", url: "", linkLabel: "Credential" }
 ];
 
-/* ===== part 3: project details ===== */
+/* ===== part 4: project details ===== */
 const PROJECTS = [
   { id:"kokotrack", cat:["web"], status:"In progress", kind:"Final year project",
     title:"KokoTrack: PAJSK Management System",
     summary:"A web system for schools to record, verify and score PAJSK co-curricular activities, with an AI coach for students.",
-    overview:"PAJSK is the Malaysian school assessment for physical, sport and co-curricular activities. At many schools it is still recorded on paper, which is slow to collect, check and add up. KokoTrack moves it online: students submit their activities, attendance and certificates, teachers verify them, and the system calculates the marks, grade and a printable result. The system is live online with made-up school data.",
-    facts:[["19","database tables"],["6","assessment elements, 110 marks in total"],["110 → 100%","raw marks converted"],["20","KokoBot questions per student per day"],["150 / 10","sample students / teachers"]],
-    features:[
-      "Separate student and teacher accounts. Teachers sign in with username or staff ID, and students with username or matrix number",
-      "Students register for co-curricular activities (each activity has a capacity limit) and submit forms, attendance and certificates",
-      "Teachers verify submissions, record commitment and service contribution marks (maximum 10 each) and view student performance",
-      "PAJSK scoring: attendance (40), involvement (20), achievement (20), position (10), commitment (10) and service contribution (10), out of 110 and converted to 100%",
-      "A printable result page with the final grade",
-      "KokoBot, an AI coach that answers using the student's own scores and activities",
-      "A database of 19 tables covering schools, users, students, teachers, classes, activities, advisors, attendance, participation, achievements, service contribution, commitment, certificates and results"],
-    role:[
-      "Wrote the PAJSK scoring rules and grades, and built the printable result page",
-      "Built KokoBot with the Gemini API. Each student can ask 20 questions a day, and the whole school has a daily limit too, so the free API quota is not used up"],
+    overview:"PAJSK is the Malaysian school assessment for physical, sport and co-curricular activities. KokoTrack replaces paper records: students submit their activities, attendance and certificates online, teachers verify them, and the system calculates marks, grades and a printable result.",
+    facts:[["19","database tables"],["6","assessment elements per domain"],["110 → 100%","raw marks converted"],["20","KokoBot questions per student per day"]],
+    features:["Separate student and teacher accounts. Teachers sign in with username or staff ID, and students with username or matrix number","Students register for co-curricular activities (each has a capacity limit) and submit forms, attendance and certificates","Teachers verify submissions, give commitment and service marks (maximum 10 each) and view performance","PAJSK scoring: attendance (40), involvement (20), achievement (20), position (10), commitment (10) and service contribution (10), out of 110 and converted to 100%","A printable result page with the grade","KokoBot, an AI coach that answers from the student's own scores"],
+    role:["Wrote the PAJSK scoring rules, grades and the printable result page","Built KokoBot with the Gemini API, with a daily limit of 20 questions per student and a daily limit for the whole school so the free quota is not exceeded"],
     tech:["PHP","MySQL","JavaScript","HTML/CSS","Gemini API"],
     images:[["assets/kokotrack-landing.jpg","KokoTrack landing page: welcome banner with student and teacher login buttons and four key figures","Landing page"],["assets/kokotrack-scoring.jpg","KokoTrack scoring section: a table of the six assessment elements and their maximum marks, adding up to 110","How marks are calculated"],["assets/kokotrack-logo.png","KokoTrack logo: a graduation cap above an open book","Logo",true]],
-    note:"The system is hosted online with made-up school data. Use the demo accounts above to log in. The free host can be slow to wake up, so wait a few seconds if the page is slow.",
+    note:"The system is hosted online with made-up school data. Use the demo accounts above to log in. The free host can be slow to wake up, so wait a few seconds if the page is slow. Keep the KokoTrack repository private until passwords and API keys are removed.",
     demo:{ password:"KokoTrack@2026",
       students:[["mohd.zikri2001","DS2022001","Mohd Zikri"],["mohd.safwan2002","DS2022002","Mohd Safwan"],["ahmad.azim2003","DS2022003","Ahmad Azim"],["nurul.fatin2004","DS2022004","Nurul Fatin"],["lau.wei2005","DS2022005","Lau Wei"]],
       teachers:[["mohd.rizal","T001","Principal"],["siti.aminah","T002","Co-curriculum senior assistant"],["tan.boon","T003","Administration senior assistant"],["rajesh.krishnan","T004","Student affairs senior assistant"],["nurul.huda","T005","Malay language teacher"]] },
@@ -351,126 +381,67 @@ const PROJECTS = [
   { id:"gradwise", cat:["data"], status:"", kind:"Team project · MDIT Datathon 2026",
     title:"GRADWISE: Real Wage Growth Dashboard",
     summary:"A Power BI dashboard on whether young Malaysian workers' wages are keeping up with inflation.",
-    overview:"A four-member team analysed and forecast the real wage growth and purchasing power of Malaysian formal-sector workers aged 20 to 24. Real wage means the wage after adjusting for inflation, so it shows whether people can actually buy more than before. The dashboard has three pages: Wage Reality, Future Purchasing Power and a Financial Pressure Simulator. We joined the datathon but did not place.",
-    facts:[["54","monthly records prepared"],["Jan 2023 – Jun 2026","period of the real wage analysis"],["4","forecasting models compared"],["3","dashboard pages"],["4","team members"]],
-    features:[
-      "Wage Reality page: median wage, CPI, real wage growth and wage gap cards, with the wage compared against the minimum wage",
-      "Chart of year-on-year real wage growth, with red bars in the months when inflation was higher than wage growth",
-      "Chart comparing nominal wage growth with the inflation rate",
-      "Future Purchasing Power page: historical against forecast real wage, with a 12-month forecast",
-      "Four forecasting models compared over 12 months: naive forecast, Holt's exponential smoothing, random forest and XGBoost",
-      "Financial Pressure Simulator: sliders for salary and spending categories, showing how much of the budget is under pressure"],
-    role:[
-      "Data engineering in Python on Google Colab",
-      "Cleaned and joined OpenDOSM wage and CPI data into 54 monthly records",
-      "Calculated inflation-adjusted real wages and year-on-year growth",
-      "Prepared the minimum wage dataset from the 2022 and 2024 orders",
-      "Wrote the data section of the report, which includes the median wage and CPI trends and the correlation heatmap shown here",
-      "Presented the Wage Reality page"],
+    overview:"A four-member team analysed and forecast real wage growth and purchasing power of Malaysian formal-sector workers aged 20 to 24. The dashboard compares wages with consumer prices and with the minimum wage. We joined the datathon but did not place.",
+    facts:[["54","monthly records prepared"],["2023–2026","period covered"],["4","team members"]],
+    features:["Wage Reality page with median wage, CPI, real wage growth and wage gap cards","Chart of year-on-year real wage growth, with red bars in months when inflation was higher than wage growth","Chart comparing nominal wage growth with the inflation rate","Minimum wage benchmark from the 2022 and 2024 orders"],
+    role:["Data engineering in Python on Google Colab","Cleaned and joined OpenDOSM wage and CPI data into 54 monthly records","Calculated inflation-adjusted real wages and year-on-year growth","Prepared the minimum wage dataset and wrote the data section of the report","Presented the Wage Reality page"],
     tech:["Python","Google Colab","Power BI (basic)","OpenDOSM data"],
-    images:[["assets/gradwise-dashboard.png","GRADWISE dashboard, Wage Reality page, with median wage, CPI, real wage growth and wage gap cards and two line charts","Wage Reality page"],["assets/gradwise-purchasing-power.jpg","Future Purchasing Power page with a historical and forecast real wage chart and a 12-month forecast insight","Future Purchasing Power page"],["assets/gradwise-simulator.jpg","Financial Pressure Simulator page with salary sliders, a pressure gauge and a spending breakdown","Financial Pressure Simulator"],["assets/gradwise-real-wage.png","Bar chart of year-on-year real wage growth from January 2023 to June 2026, with red bars in months when inflation outpaced wages","Real wage growth"],["assets/gradwise-vs-inflation.png","Line chart comparing nominal wage growth with the inflation rate from 2023 to 2026","Wage growth versus inflation"],["assets/gradwise-median-wage.jpg","Line chart of the historical median wage for ages 20 to 24 from 2022 to 2026","Median wage trend (data section)"],["assets/gradwise-cpi.jpg","Line chart of the Malaysia Consumer Price Index rising from 2022 to 2026","CPI trend (data section)"],["assets/gradwise-heatmap.jpg","Correlation heatmap of wage, employment and inflation variables","Correlation heatmap (data section)"],["assets/gradwise-models.jpg","Bar chart comparing four forecasting models by error over 12 months: naive, Holt's exponential smoothing, random forest and XGBoost","Forecast model comparison"]],
+    images:[["assets/gradwise-dashboard.png","GRADWISE dashboard, Wage Reality page, with median wage, CPI, real wage growth and wage gap cards and two line charts","Wage Reality page"],["assets/gradwise-real-wage.png","Bar chart of year-on-year real wage growth from January 2023 to June 2026, with red bars in months when inflation outpaced wages","Real wage growth"],["assets/gradwise-vs-inflation.png","Line chart comparing nominal wage growth with the inflation rate from 2023 to 2026","Wage growth versus inflation"]],
     note:"", learned:[], repo:"" },
 
   { id:"lumena", cat:["web"], status:"", kind:"Group project · Oct 2025 – Feb 2026 · CSC577 and CSC584",
     title:"Lumena Home: Home Service Booking",
     summary:"A Jakarta EE web app for booking home services, with job management for workers and online payment.",
-    overview:"Customers book home services such as cleaning, plumbing and maintenance, workers receive and manage their jobs, and administrators watch the business. Payments and receipts are handled online (payments are simulated, with no real card details). The project followed the waterfall method and the MVC pattern, and has a full set of documents: project plan (SDP), requirements (SRS), design (SDD), test report (STR) and a user manual with the screens shown here.",
-    facts:[["6%","SST on payments"],["5","layers in my payment module"],["3","user types: customer, worker, admin"],["5","project documents"]],
-    features:[
-      "Public pages: landing page, services, pricing, how it works, about, FAQ, privacy policy and terms",
-      "Customers register, log in, browse services, add them to a scheduled list and pick a date and time",
-      "Simulated payment with a saved payment method, then a tax invoice and payment history",
-      "Customer activity page with booking status, chat with the worker, cancel booking and refund information",
-      "Workers see available jobs, accept or decline them, and check their schedule and performance (rating, earnings and success rate)",
-      "Admin analytics for revenue, completed jobs and ratings, and worker management",
-      "Reviews, messages and notifications between customers and workers"],
-    role:[
-      "Built the payment module across all MVC layers: JavaBean, DAO, EJB, Servlet and JSP",
-      "Built the saved payment page on the profile page, and the payment history and receipt (tax invoice) page",
-      "Calculated 6% SST on payments",
-      "Made the sample data for the payment and rating tables",
-      "Designed the Lumena logo"],
+    overview:"Customers book home services, workers receive and manage jobs, and payments and receipts are handled online (payments are simulated, with no real card details). It follows the MVC pattern and the waterfall method, and has a full set of project documents: requirements (SRS), design (SDD), test report and a user manual with the screens shown here.",
+    facts:[["6%","SST on payments"],["5","layers in my module"],["3","user types: customer, worker, admin"]],
+    features:["Customers register, log in, browse services and book by date and time","Workers see available jobs, accept or decline them, and check their schedule and performance","Simulated payment with a saved payment method and payment history","Tax invoice and receipt pages","Admin analytics: revenue, completed jobs and ratings, plus worker management","Messages, notifications and reviews between customers and workers"],
+    role:["Built the payment module across all MVC layers: JavaBean, DAO, EJB, Servlet and JSP","Built the saved payment page on the profile and the payment history and receipt (tax invoice) page","Calculated 6% SST on payments","Made the sample data for the payment and rating tables","Designed the Lumena logo"],
     tech:["Java 21","Jakarta EE","Servlets and JSP","EJB","MySQL","Tomcat 11","Eclipse"],
-    images:[["assets/lumena-landing.jpg","Lumena Home landing page with the headline Vetted Services, Zero Risks","Landing page"],["assets/lumena-register.jpg","Customer registration form with annotations","Customer registration"],["assets/lumena-login.jpg","Customer login window on the Lumena Home page","Customer login"],["assets/lumena-dashboard.jpg","Customer dashboard with a service search box and category icons","Customer dashboard"],["assets/lumena-services.jpg","List of available services with prices and an add button","Browse services"],["assets/lumena-cart.jpg","Scheduled services list with a price summary and a button to continue to payment","Scheduled services"],["assets/lumena-schedule.jpg","Set Schedule pop-up where the customer picks a date and a time range","Choose date and time"],["assets/lumena-payment.jpg","Payment Method page with card details form and order summary","Payment page (my module)"],["assets/lumena-receipt.jpg","Tax invoice page with service details and amount paid","Tax invoice (my module)"],["assets/lumena-activity.jpg","My Activity page showing a booking with its status","Customer activity"],["assets/lumena-cancel.jpg","Cancel booking confirmation pop-up","Cancel a booking"],["assets/lumena-worker-jobs.jpg","Worker view of available jobs with accept and decline buttons","Worker jobs"],["assets/lumena-worker-performance.jpg","Worker performance page with average rating, earnings and success rate","Worker performance"],["assets/lumena-admin-analytics.jpg","Admin analytics overview with revenue, completed jobs and rating","Admin analytics"],["assets/lumena-usecase.jpg","Use case diagram for customers, workers and administrators","Use case diagram"],["assets/lumena-flowchart.jpg","Process flowchart across admin, worker, system and customer swimlanes","Process flowchart"],["assets/lumena-architecture.jpg","System architecture diagram with the presentation, business and data layers","System architecture"],["assets/lumena-classdiagram.jpg","Class diagram of the Lumena system","Class diagram"],["assets/lumena-payment-sequence.jpg","Sequence diagram of booking a service and paying, between the customer, the system, the payment gateway and the service provider","Booking and payment sequence"],["assets/lumena-erd.jpg","Entity relationship diagram of the Lumena database","Database design"]],
-    note:"Screenshots and diagrams are from the project's user manual and design documents, and use sample data only.", learned:[], repo:"lumena" },
+    images:[["assets/lumena-landing.jpg","Lumena Home landing page with the headline Vetted Services, Zero Risks","Landing page"],["assets/lumena-login.jpg","Customer login window on the Lumena Home page","Customer login"],["assets/lumena-services.jpg","List of available services with prices and an add button","Browse services"],["assets/lumena-payment.jpg","Payment Method page with card details form and order summary","Payment page (my module)"],["assets/lumena-receipt.jpg","Tax invoice page with service details and amount paid","Tax invoice (my module)"],["assets/lumena-activity.jpg","My Activity page showing a booking with its status","Customer activity"],["assets/lumena-worker-jobs.jpg","Worker view of available jobs with accept and decline buttons","Worker jobs"],["assets/lumena-worker-performance.jpg","Worker performance page with average rating, earnings and success rate","Worker performance"],["assets/lumena-admin-analytics.jpg","Admin analytics overview with revenue, completed jobs and rating","Admin analytics"],["assets/lumena-erd.jpg","Entity relationship diagram of the Lumena database","Database design"]],
+    note:"Screenshots are from the project's user manual and use sample data only.", learned:[], repo:"lumena" },
 
   { id:"klezcar", cat:["web"], status:"", kind:"Group project, team of 5 · Mar – Aug 2025",
     title:"KLezcar: Car Rental Management System",
     summary:"A PHP and Oracle web app for renting cars, with customer, staff and manager roles and a sales statistics page.",
     overview:"KLezcar is a rental car company that already had a mobile booking app. We interviewed the company and found problems with double bookings, late bookings handled by WhatsApp, and rental and sales amounts calculated by hand. We built a web version that checks bookings automatically and gives managers statistics. It is a student project, not an official KLezcar product.",
-    facts:[["3","roles: customer, staff, manager"],["9","Oracle tables"],["17","reporting SQL queries"],["~15","charts on the statistics page"],["5","team members"]],
-    features:[
-      "Customers sign up, search cars, book by the hour or by the day, pay, and download a receipt",
-      "Customer profile and rental history with receipts",
-      "A booking check compares the car, date and time to stop double bookings",
-      "Reward tiers: Gold (100 points or more), Silver (50 or more) and Bronze give an automatic discount",
-      "Staff view their assigned orders, customers and receipts, and add cars",
-      "Managers assign orders to staff, add and manage employees, and see receipts, customers and reward points",
-      "Statistics page for managers: sales by day, month, branch and car, payment methods, rental hours and projected next-month revenue, produced by 17 SQL queries"],
-    role:[
-      "Interviewed the company by video call and used the answers to define the problems and objectives",
-      "Helped plan the project flow and created the customer test data",
-      "Coded the customer modules in PHP, JavaScript and HTML: sign up, login, customer homepage, booking, booking payment and receipt"],
+    facts:[["3","roles: customer, staff, manager"],["9","Oracle tables"],["17","reporting SQL queries"],["~15","charts on the statistics page"]],
+    features:["Customers sign up, search cars, book by the hour or by the day, pay, and download a receipt","A booking check compares the car, date and time to stop double bookings","Reward tiers: Gold (100 points or more), Silver (50 or more) and Bronze give an automatic discount","Staff view their assigned orders, customers and receipts, and add cars","Managers assign orders to staff, manage employees, and see sales by day, month, branch and car, payment methods, rental hours and projected next-month revenue"],
+    role:["Interviewed the company by video call and used the answers to define the problems and objectives","Helped plan the project flow and created the customer test data","Coded the customer modules in PHP, JavaScript and HTML: sign up, login, customer homepage, booking, booking payment and receipt"],
     tech:["PHP","JavaScript","HTML","Oracle Database","SQL"],
-    images:[["assets/klezcar-login.jpg","KLezcar login page with a red car and a family illustration","Login"],["assets/klezcar-register.jpg","Create account form for new customers","Customer sign up (my module)"],["assets/klezcar-home.jpg","Customer homepage with a list of cars to rent","Customer homepage (my module)"],["assets/klezcar-booking.jpg","Booking page where the customer picks the date and time","Booking (my module)"],["assets/klezcar-payment.jpg","Booking payment page with the total calculated from the rate and duration","Payment (my module)"],["assets/klezcar-receipt.jpg","Payment successful page with the receipt details and a download button","Receipt (my module)"],["assets/klezcar-profile.jpg","Customer profile page with personal details","Customer profile"],["assets/klezcar-history.jpg","Car rental history table with receipt links","Rental history"],["assets/klezcar-orders.jpg","Staff view of the list of orders","Staff: list of orders"],["assets/klezcar-cars.jpg","List of cars with a branch filter","Manager: list of cars"],["assets/klezcar-manager-home.jpg","Manager homepage with buttons for cars, orders, customers, reward points, employees, receipts and statistics","Manager homepage"],["assets/klezcar-customers.jpg","Manager view of the list of customers","Manager: customers"],["assets/klezcar-employees.jpg","Manager view of the list of employees","Manager: employees"],["assets/klezcar-add-staff.jpg","Add new staff form for managers","Manager: add staff"],["assets/klezcar-receipts.jpg","Manager view of all receipts","Manager: receipts"],["assets/klezcar-sales-chart.jpg","Line chart of total sales by day on the manager's statistics page","Statistics: sales by day"],["assets/klezcar-bar-chart.jpg","Bar chart on the manager's statistics page","Statistics: bar chart"],["assets/klezcar-pie-chart.jpg","Pie chart on the manager's statistics page","Statistics: pie chart"],["assets/klezcar-erd.jpg","Entity relationship diagram of the KLezcar Oracle database","Database design"],["assets/klezcar-logo.png","KLezcar logo","Logo",true]],
+    images:[["assets/klezcar-login.jpg","KLezcar login page with a red car and a family illustration","Login"],["assets/klezcar-home.jpg","Customer homepage with a list of cars to rent","Customer homepage (my module)"],["assets/klezcar-booking.jpg","Booking page where the customer picks the date and time","Booking (my module)"],["assets/klezcar-payment.jpg","Booking payment page with the total calculated from the rate and duration","Payment (my module)"],["assets/klezcar-orders.jpg","Staff view of the list of orders","Staff: list of orders"],["assets/klezcar-cars.jpg","List of cars with a branch filter","Manager: list of cars"],["assets/klezcar-sales-chart.jpg","Line chart of total sales by day on the manager's statistics page","Statistics: sales by day"],["assets/klezcar-pie-chart.jpg","Pie chart on the manager's statistics page","Statistics: pie chart"],["assets/klezcar-erd.jpg","Entity relationship diagram of the KLezcar Oracle database","Database design"],["assets/klezcar-logo.png","KLezcar logo","Logo",true]],
     note:"Screenshots are from the group report and use fictional sample data.", learned:[], repo:"klezcar" },
 
   { id:"sqlnoir", cat:["mobile"], status:"", kind:"Mobile game · 2026",
     title:"SQL Noir: Detective Game",
     summary:"A detective mobile game that teaches SQL. Players solve a case by writing real queries.",
-    overview:"The story is set in Blackwood Asylum in 1988. The asylum's lead psychiatrist has been found poisoned in his office, and the player is Detective Cole. To get clues the player types real SQL queries into an in-game terminal, which checks the result against the case database. The three phases teach more SQL step by step, and the screens were planned first as wireframes and flowcharts.",
-    facts:[["3","game phases"],["SQLite","query checking"],["Firebase","progress saving"],["Star schema","case database design"]],
-    features:[
-      "Story told through detective scenes with dialogue and a crime scene to investigate",
-      "An in-app SQL terminal with the database tables listed beside it, and clear error messages when a query is wrong",
-      "Phase 1 is the first investigation at the crime scene. Phase 2 is the asylum pharmacy and lab, which needs an INNER JOIN of orders and the staff directory. Phase 3 is the mainframe server room, which needs a multi-table JOIN with SUM and GROUP BY",
-      "Three help buttons: small clue, big clue and answer",
-      "Experience points (EXP) earned for each solved clue, with an Evidence Acquired screen after each one",
-      "The case database is a star schema with a financial transactions table, departments, time and expenditure types, plus staff, medication orders and an activity log",
-      "Progress is saved online so a player can continue a case"],
-    role:[
-      "Wrote the storyline and built all three game phases",
-      "Built the SQL terminal that checks the player's queries on SQLite",
-      "Built the EXP system and Firebase progress saving"],
+    overview:"The story is set in Blackwood Asylum in 1988. To get clues the player types real SQL queries into an in-game terminal, which checks them against a database.",
+    facts:[["3","game phases"],["SQLite","query checking"],["Firebase","progress saving"]],
+    features:["Story told through detective scenes","An in-app SQL terminal with the database tables listed beside it","Experience points (EXP) for solving clues","Progress saved online"],
+    role:["Wrote the storyline and built all three game phases","Built the SQL terminal that checks the player's queries on SQLite","Built the EXP system and Firebase progress saving"],
     tech:["Flutter","Dart","SQLite","Firebase"],
-    images:[["assets/sqlnoir-title.jpg","SQL Noir title screen: a detective story set in Blackwood Asylum, 1988","Title screen"],["assets/sqlnoir-story.jpg","SQL Noir game scene: a detective and a director talk in a dim asylum laboratory","Story scene"],["assets/sqlnoir-director.jpg","Director Sterling explains that a psychiatrist was found dead in his office","Phase 1: the briefing"],["assets/sqlnoir-crime-scene.jpg","Detective Cole approaches a chalk outline at the crime scene","Phase 1: the crime scene"],["assets/sqlnoir-phase1.jpg","Detective Cole says the main transaction is a mess, with thousands of rows flooding the screen","Phase 1: the database is flooded"],["assets/sqlnoir-terminal.jpg","SQL Noir terminal screen where the player types an SQL query, with the database tables listed on the left","SQL terminal"],["assets/sqlnoir-error.jpg","Error pop-up showing a failed query with a Continue button","Error message"],["assets/sqlnoir-evidence-2.jpg","Evidence Acquired pop-up showing staff access records and a button to go to the next phase","Evidence acquired, phase 1"],["assets/sqlnoir-evidence-3.jpg","Evidence Acquired pop-up showing a cyanide medication order and a button to go to the final phase","Evidence acquired, phase 2"],["assets/sqlnoir-flowchart.jpg","Flowchart of the game: main menu, new or continue case, sign-in and the prologue","Game flow design"],["assets/sqlnoir-wireframe.jpg","Hand-drawn wireframe of the phase 1 screen with a character, a dialogue box and a settings button","Wireframe"],["assets/sqlnoir-schema.jpg","Star schema diagram of the case database with fact and dimension tables","Case database design"]],
-    note:"Screenshots and design sketches only. The source code is not public.", learned:[], repo:"" },
+    images:[["assets/sqlnoir-story.jpg","SQL Noir game scene: a detective and a director talk in a dim asylum laboratory","Story scene"],["assets/sqlnoir-terminal.jpg","SQL Noir terminal screen where the player types an SQL query, with the database tables listed on the left","SQL terminal"],["assets/sqlnoir-title.jpg","SQL Noir title screen: a detective story set in Blackwood Asylum, 1988","Title screen"]],
+    note:"Screenshots only. The source code is not public.", learned:[], repo:"" },
 
   { id:"chatbot", cat:["mobile","data"], status:"", kind:"Group project",
     title:"AI Career Path Planner and Skill Gap Analyzer",
     summary:"A desktop app that finds your skill gaps for a career track and builds an AI learning roadmap.",
-    overview:"The user picks a career track and rates their skills, takes an adaptive mock interview, and gets a skill gap report with a readiness score and an AI-generated learning roadmap with links. It is a desktop app written in Python, and the Gemini API writes the interview questions and the roadmap.",
-    facts:[["9","developer career tracks"],["3","main steps: assessment, interview, roadmap"],["Gemini 2.5 Flash","AI model"]],
-    features:[
-      "Skill audit: the user chooses one of 9 developer tracks and rates each skill",
-      "Adaptive mock interview with questions and feedback that change with the user's answers",
-      "Assessment report with an overall readiness score, an experience tier and a table of the biggest skill gaps",
-      "Learning roadmap generated by AI, with links to learning resources",
-      "Modular design: a career service, an interview manager, a skill gap analyzer and a Gemini AI service"],
-    role:[
-      "Came up with the idea and the features",
-      "Designed the interface",
-      "Drew the system flowchart"],
+    overview:"The user picks a career track and rates their skills, takes an adaptive mock interview, and gets a skill gap report with a readiness score and an AI-generated learning roadmap with links.",
+    facts:[["3","main tabs: interview, report, roadmap"],["Gemini 2.5 Flash","AI model"]],
+    features:["Career track and skill self-rating","Adaptive mock interview with feedback","Assessment report with an overall readiness score, an experience tier and a table of skill gaps","Learning roadmap generated by AI"],
+    role:["Came up with the idea and the features","Designed the interface","Drew the system flowchart"],
     tech:["Python","CustomTkinter","Gemini API"],
-    images:[["assets/chatbot-interview.png","AI Career Path Planner, Mock Interview tab, showing an adaptive interview question and feedback","Mock interview"],["assets/chatbot-report.png","Skill assessment report with an overall readiness score, an experience tier and a table of skill gaps","Assessment report"],["assets/chatbot-roadmap.png","Learning Roadmap tab showing an AI-generated learning plan with links","Learning roadmap"],["assets/chatbot-architecture.jpg","System architecture diagram: user interface, application core with four components, a data store and the Gemini API","System architecture"]],
+    images:[["assets/chatbot-interview.png","AI Career Path Planner, Mock Interview tab, showing an adaptive interview question and feedback","Mock interview"],["assets/chatbot-report.png","Skill assessment report with an overall readiness score, an experience tier and a table of skill gaps","Assessment report"],["assets/chatbot-roadmap.png","Learning Roadmap tab showing an AI-generated learning plan with links","Learning roadmap"]],
     note:"", learned:[], repo:"chatbot" },
 
   { id:"plant", cat:["data"], status:"", kind:"Group project · CSC649",
     title:"Plant Disease Detection with YOLO11",
     summary:"An object detection model that finds diseased areas on leaf photos.",
-    overview:"The model draws boxes around diseased areas on a leaf photo and tells them apart from healthy leaves. We labelled the images in Roboflow and trained three sizes of YOLO11 to see how model size changes the result. The report compares the models and explains their strengths and weaknesses.",
-    facts:[["133","annotated images"],["108 / 15 / 10","train / validation / test"],["3","models: n, s and m"],["50","training epochs each"],["17 / 21 / 38 min","training time: n / s / m on a Colab T4 GPU"]],
-    features:[
-      "Two classes: disease and healthy",
-      "Dataset prepared and labelled in Roboflow, with the train, validation and test split and preprocessing set up there",
-      "Three YOLO11 sizes compared (nano, small and medium) with the same settings: 640 × 640 images and 50 epochs",
-      "Trained on Google Colab with a T4 GPU, and tested by running predictions on new leaf photos"],
-    role:[
-      "Trained YOLO11n, YOLO11s and YOLO11m on Google Colab",
-      "Recorded the evaluation metrics for each model",
-      "Documented the strengths and weaknesses of each model"],
+    overview:"The model draws boxes around diseased areas on a leaf photo and tells them apart from healthy leaves. We labelled the images in Roboflow and trained three sizes of YOLO11.",
+    facts:[["133","annotated images"],["108 / 15 / 10","train / validation / test"],["3","models: n, s and m"]],
+    features:["Two classes: disease and healthy","Dataset prepared and labelled in Roboflow","Three YOLO11 sizes compared (nano, small and medium), 50 epochs each"],
+    role:["Trained YOLO11n, YOLO11s and YOLO11m on Google Colab","Recorded the evaluation metrics for each model","Documented the strengths and weaknesses of each model"],
     tech:["Python","YOLO11","Roboflow","Google Colab"],
-    images:[["assets/plant-detection.png","YOLO11 detection on a leaf photo, with blue boxes labelled disease around spotted areas","Disease detection"],["assets/plant-healthy.png","YOLO11 prediction on a green leaf, labelled healthy with a confidence score of 0.75","Healthy leaf"],["assets/plant-roboflow.jpg","Roboflow annotation screen with a yellow box drawn around a diseased area of a leaf","Labelling in Roboflow"],["assets/plant-dataset.png","Roboflow dataset page showing 133 images split into training, validation and test sets","Dataset split"],["assets/plant-training.png","Training and validation curves for a YOLO11 model over 50 epochs","Training curves"]],
+    images:[["assets/plant-detection.png","YOLO11 detection on a leaf photo, with blue boxes labelled disease around spotted areas","Disease detection"],["assets/plant-healthy.png","YOLO11 prediction on a green leaf, labelled healthy with a confidence score of 0.75","Healthy leaf"],["assets/plant-dataset.png","Roboflow dataset page showing 133 images split into training, validation and test sets","Dataset split"],["assets/plant-training.png","Training and validation curves for a YOLO11 model over 50 epochs","Training curves"]],
     note:"", learned:[], repo:"plant" },
 
   { id:"heart", cat:["data"], status:"", kind:"Group project, team of 5 · CSC583 · Mar – Aug 2025",
@@ -478,14 +449,8 @@ const PROJECTS = [
     summary:"A neural network that predicts heart disease from 13 health measurements.",
     overview:"A multilayer perceptron (MLP) trained on a public dataset of 1,025 patient records. The team prepared the data, built and trained the model, evaluated it, and ran five experiments to improve it. It is a learning exercise and not a medical tool.",
     facts:[["1,025","records"],["13","input features"],["0.83","baseline accuracy"],["0.91","baseline recall"],["0.92","ROC AUC"]],
-    features:[
-      "Data preparation: one-hot encoding of the categorical features and an 80/20 train and test split",
-      "Baseline model: one hidden layer of 100 neurons, which converged in 113 iterations",
-      "Evaluation on 205 test records: accuracy 0.83, precision 0.78, recall 0.91 and F1 0.84",
-      "Five optimisation experiments on architecture, learning rate and activation function. The tanh version scored best (0.88 accuracy), but all experiments used the same test set, so that number is probably a little optimistic"],
-    role:[
-      "Model evaluation: computed the metrics, produced the confusion matrix, classification report and ROC curve, and explained what the results mean",
-      "The baseline catches most real cases (76 true negatives, 26 false positives, 9 false negatives and 94 true positives) but flags some healthy patients"],
+    features:["Data preparation: one-hot encoding of the categorical features and an 80/20 train and test split","Baseline model: one hidden layer of 100 neurons, which converged in 113 iterations","Evaluation on 205 test records: accuracy 0.83, precision 0.78, recall 0.91 and F1 0.84","Five optimisation experiments on architecture, learning rate and activation function. The tanh version scored best (0.88 accuracy), but all experiments used the same test set, so that number is probably a little optimistic"],
+    role:["Model evaluation: computed the metrics, produced the confusion matrix, classification report and ROC curve, and explained what the results mean","The baseline catches most real cases (76 true negatives, 26 false positives, 9 false negatives and 94 true positives) but flags some healthy patients"],
     tech:["Python","scikit-learn","pandas","matplotlib","Google Colab"],
     images:[["assets/heart-confusion.png","Confusion matrix: 76 true negatives, 26 false positives, 9 false negatives and 94 true positives","Confusion matrix",true],["assets/heart-roc.png","ROC curve with an area under the curve of 0.92","ROC curve",true],["assets/heart-metrics.png","Aggregated metrics: accuracy 0.8293, precision 0.7833, recall 0.9126, F1 0.8430","Metrics",true],["assets/heart-loss.png","Loss curve during training, dropping quickly in the first iterations","Loss curve",true]],
     note:"", learned:[], repo:"heart" }
@@ -496,11 +461,24 @@ const PROJECTS = [
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 
+  // PDF modal
+  var pdfDlg=$('#pdfDlg'), pdfFrame=$('#pdfFrame'), pdfTab=$('#pdfTab'), pdfDownload=$('#pdfDownload');
+  function openPdf(url){
+    pdfFrame.src=url;
+    pdfTab.href=url;
+    pdfDownload.href=url;
+    pdfDlg.showModal();
+  }
+  $('#pdfClose').addEventListener('click',function(){pdfDlg.close();pdfFrame.src=''});
+  pdfDlg.addEventListener('click',function(e){if(e.target===pdfDlg){pdfDlg.close();pdfFrame.src=''}});
+
   // links from CONFIG
   $$('[data-config]').forEach(function(a){
     var k=a.getAttribute('data-config'),v=CONFIG[k]; if(!v) return;
     if(k==='resume'){
-      a.href=encodeURI(v); a.target='_blank'; a.rel='noopener noreferrer'; a.hidden=false;
+      var encoded=encodeURI(v);
+      a.addEventListener('click',function(){openPdf(encoded)});
+      a.hidden=false;
       return;
     }
     if(k==='github') a.href=/^https?:\/\//i.test(v)?v:'https://github.com/'+v.replace(/^\/+|\/+$/g,'');
@@ -550,20 +528,42 @@ const PROJECTS = [
     });
   });
 
-  // detail dialog
+  // detail dialog & gallery helper
   var dlg=$('#dlg'), body=$('#dBody');
+  function buildGallery(images, startIndex){
+    var g=el('div','dgal'), main=el('img','main'), cap=el('p','cap');
+    function show(i){
+      main.src=images[i][0];main.alt=images[i][1];cap.textContent=images[i][2]||'';
+      $$('.tb button',g).forEach(function(x,j){if(j===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+    }
+    g.appendChild(main);
+    if(images.length>1){
+      var tb=el('div','tb');
+      images.forEach(function(im,i){
+        var bt=el('button');bt.type='button';bt.setAttribute('aria-label','Show image: '+(im[2]||i+1));
+        var t=el('img');t.src=im[0];t.alt='';bt.appendChild(t);
+        bt.addEventListener('click',function(){show(i)});
+        tb.appendChild(bt);
+      });
+      g.appendChild(tb);
+    }
+    g.appendChild(cap);
+    show(startIndex||0);
+    return g;
+  }
+  function openPhotos(kind, title, images, startIndex){
+    body.textContent='';
+    $('#dKind').textContent=kind;
+    var h=el('h2',null,title); h.id='dTitle'; body.appendChild(h);
+    body.appendChild(buildGallery(images, startIndex));
+    dlg.showModal(); dlg.scrollTop=0;
+  }
   function list(items){var u=el('ul');items.forEach(function(t){u.appendChild(el('li',null,t))});return u}
   function openP(p){
     body.textContent='';
     $('#dKind').textContent=(p.status?p.status+' · ':'')+p.kind;
     var h=el('h2',null,p.title); h.id='dTitle'; body.appendChild(h);
-    if(p.images.length){
-      var g=el('div','dgal'), main=el('img','main'), cap=el('p','cap');
-      function show(i){main.src=p.images[i][0];main.alt=p.images[i][1];cap.textContent=p.images[i][2]||'';$$('.tb button',g).forEach(function(x,j){if(j===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
-      main.style.cursor='zoom-in'; main.title='Click to open full size'; main.addEventListener('click',function(){window.open(main.src,'_blank')}); g.appendChild(main);
-      if(p.images.length>1){var tb=el('div','tb');p.images.forEach(function(im,i){var bt=el('button');bt.type='button';bt.setAttribute('aria-label','Show image: '+(im[2]||i+1));var t=el('img');t.src=im[0];t.alt='';bt.appendChild(t);bt.addEventListener('click',function(){show(i)});tb.appendChild(bt)});g.appendChild(tb);}
-      g.appendChild(cap); body.appendChild(g); show(0);
-    }
+    if(p.images.length) body.appendChild(buildGallery(p.images, 0));
     body.appendChild(el('p',null,p.overview));
     if(p.facts&&p.facts.length){var kf=el('div','keyfacts');p.facts.forEach(function(f){var d=el('div');d.appendChild(el('b',null,f[0]));d.appendChild(el('span',null,f[1]));kf.appendChild(d)});body.appendChild(kf);}
     body.appendChild(el('h4',null,'What it does')); body.appendChild(list(p.features));
@@ -587,6 +587,19 @@ const PROJECTS = [
   }
   $('#dClose').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  // SULAM gallery thumbnails (click to open lightbox)
+  var sg=$('#sulamGallery');
+  if(sg&&SULAM_IMAGES.length){
+    SULAM_IMAGES.forEach(function(im,i){
+      var bt=el('button'); bt.type='button'; bt.setAttribute('aria-label','View photo: '+(im[2]||im[1]));
+      var img=el('img'); img.src=im[0]; img.alt=im[1]; img.loading='lazy';
+      img.addEventListener('error',function(){bt.remove()});
+      bt.appendChild(img);
+      bt.addEventListener('click',function(){openPhotos('December 2026 · Community work','SULAM project: ThinkBeforeYouTrustAI',SULAM_IMAGES,i)});
+      sg.appendChild(bt);
+    });
+  }
 
   // certificates and badges (assets/badges/ cards + credential links)
   var cg=$('#certGrid');
