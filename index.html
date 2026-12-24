@@ -87,7 +87,8 @@ h2{font-size:1.6rem;margin:0 0 6px}
 
 /* dialog */
 dialog{border:1px solid var(--accent);background:var(--bg);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh;overflow:auto}
-dialog.pdf-dlg{width:min(980px,96vw);height:90vh;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+dialog.pdf-dlg{width:min(980px,96vw);height:90vh;max-height:90vh;overflow:hidden}
+dialog.pdf-dlg[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
 .dhead .kind{margin:0}
@@ -338,12 +339,12 @@ const CONFIG = {
 /* ===== part 2: SULAM photos =====
    Add/remove entries or rename paths to match the files you upload under assets/. */
 const SULAM_IMAGES = [
-  ["assets/prepare.jpg", "SULAM ThinkBeforeYouTrustAI", "Preparing Activities Prop"],
-  ["assets/sulam-5.jpg", "Guiding students during the AI prompt writing activity", "Prompt writing activity"],
-  ["assets/sulam-6.jpg", "Prompt used by students to combine two animals to a funny creature", "AI-Prompt"],
-  ["assets/sulam-2.jpg", "Running the Robo-Navigator blindfold command game", "Robo-Navigator game"],
-  ["assets/sulam-4.jpg", "SULAM ThinkBeforeYouTrustAI session photo", "Group photo"],
-  ["assets/sulam-committee.jpg", "SULAM ThinkBeforeYouTrustAI committee session photo", "Activity Committee"]
+  ["assets/sulam/prepare.jpg", "SULAM ThinkBeforeYouTrustAI", "Preparing Activities Prop"],
+  ["assets/sulam/sulam-5.jpg", "Guiding students during the AI prompt writing activity", "Prompt writing activity"],
+  ["assets/sulam/sulam-6.jpg", "Prompt used by students to combine two animals to a funny creature", "AI-Prompt"],
+  ["assets/sulam/sulam-2.jpg", "Running the Robo-Navigator blindfold command game", "Robo-Navigator game"],
+  ["assets/sulam/sulam-4.jpg", "SULAM ThinkBeforeYouTrustAI session photo", "Group photo"],
+  ["assets/sulam/sulam-committee.jpg", "SULAM ThinkBeforeYouTrustAI committee session photo", "Activity Committee"]
 ];
 
 /* ===== part 3: certificates and badges ===== */
@@ -594,7 +595,11 @@ const PROJECTS = [
     SULAM_IMAGES.forEach(function(im,i){
       var bt=el('button'); bt.type='button'; bt.setAttribute('aria-label','View photo: '+(im[2]||im[1]));
       var img=el('img'); img.src=im[0]; img.alt=im[1]; img.loading='lazy';
-      img.addEventListener('error',function(){bt.remove()});
+      var base=im[0].replace(/\.[^.\/]+$/,''), tries=['.jpeg','.png','.JPG','.JPEG','.PNG','.webp'];
+      img.addEventListener('error',function(){
+        if(!tries.length){bt.remove();return}
+        im[0]=base+tries.shift(); img.src=im[0];
+      });
       bt.appendChild(img);
       bt.addEventListener('click',function(){openPhotos('December 2026 · Community work','SULAM project: ThinkBeforeYouTrustAI',SULAM_IMAGES,i)});
       sg.appendChild(bt);
