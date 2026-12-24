@@ -87,13 +87,10 @@ h2{font-size:1.6rem;margin:0 0 6px}
 
 /* dialog */
 dialog{border:1px solid var(--accent);background:var(--bg);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh;overflow:auto}
-dialog.pdf-dlg{width:min(980px,96vw);height:90vh;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
 .dhead .kind{margin:0}
-.dactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dbody{padding:22px 24px 28px}
-.pdf-frame{flex:1;width:100%;height:100%;border:0;background:#fff}
 .dbody h2{font-size:1.7rem;margin:0 0 10px}
 .dbody h4{margin:22px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .dbody ul{margin:0;padding-left:1.15em}
@@ -195,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="status">Looking for a 14-week internship, 15 March to 18 June 2027, in software or web development, data analysis, or other IT roles. Preferred locations: Kedah, Penang and Ipoh.</p>
         <div class="links-row">
           <a class="btn" href="#projects">See my projects</a>
-          <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
+          <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
           <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
           <a class="btn ghost" data-config="email" href="#" hidden>Email me</a>
           <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
@@ -275,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="btn" data-config="email" href="#" hidden>Email me</a>
         <a class="btn ghost" data-config="linkedin" href="#" hidden>LinkedIn</a>
         <a class="btn ghost" data-config="github" href="#" hidden>GitHub</a>
-        <button class="btn ghost" type="button" data-config="resume" hidden>Resume (PDF)</button>
+        <a class="btn ghost" data-config="resume" href="#" hidden>Resume (PDF)</a>
       </div>
     </div>
   </section>
@@ -289,18 +286,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dhead"><p class="kind" id="dKind"></p><button class="tbtn" id="dClose" type="button">Close</button></div>
   <div class="dbody" id="dBody"></div>
-</dialog>
-
-<dialog id="pdfDlg" class="pdf-dlg" aria-labelledby="pdfTitle">
-  <div class="dhead">
-    <p class="kind" id="pdfTitle">Resume (PDF)</p>
-    <div class="dactions">
-      <a class="tbtn" id="pdfDownload" href="#" download style="text-decoration:none">Download PDF</a>
-      <a class="tbtn" id="pdfTab" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open in new tab</a>
-      <button class="tbtn" id="pdfClose" type="button">Close</button>
-    </div>
-  </div>
-  <iframe class="pdf-frame" id="pdfFrame" title="Resume PDF preview"></iframe>
 </dialog>
 
 <script>
@@ -511,24 +496,11 @@ const PROJECTS = [
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 
-  // PDF modal
-  var pdfDlg=$('#pdfDlg'), pdfFrame=$('#pdfFrame'), pdfTab=$('#pdfTab'), pdfDownload=$('#pdfDownload');
-  function openPdf(url){
-    pdfFrame.src=url;
-    pdfTab.href=url;
-    pdfDownload.href=url;
-    pdfDlg.showModal();
-  }
-  $('#pdfClose').addEventListener('click',function(){pdfDlg.close();pdfFrame.src=''});
-  pdfDlg.addEventListener('click',function(e){if(e.target===pdfDlg){pdfDlg.close();pdfFrame.src=''}});
-
   // links from CONFIG
   $$('[data-config]').forEach(function(a){
     var k=a.getAttribute('data-config'),v=CONFIG[k]; if(!v) return;
     if(k==='resume'){
-      var encoded=encodeURI(v);
-      a.addEventListener('click',function(){openPdf(encoded)});
-      a.hidden=false;
+      a.href=encodeURI(v); a.target='_blank'; a.rel='noopener noreferrer'; a.hidden=false;
       return;
     }
     if(k==='github') a.href=/^https?:\/\//i.test(v)?v:'https://github.com/'+v.replace(/^\/+|\/+$/g,'');
